@@ -1,0 +1,2 @@
+# S7301 DT2W controls owned by the Kona Power HAL.
+type sysfs_dt2w, fs_type, sysfs_type;

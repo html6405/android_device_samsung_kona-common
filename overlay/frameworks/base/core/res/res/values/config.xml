@@ -268,4 +268,5 @@
          format is UMTS|LTE|...
     -->
     <string translatable="false" name="config_radio_access_family">GPRS|EDGE|WCDMA</string>
+    <bool name="config_supportDoubleTapWake">true</bool>
 </resources>

@@ -23,4 +23,5 @@
 
     <integer name="def_dock_sounds_enabled">1</integer>
 
+    <bool name="def_double_tap_to_wake">true</bool>
 </resources>

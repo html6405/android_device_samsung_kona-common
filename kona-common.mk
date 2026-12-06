@@ -33,6 +33,13 @@ PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/rootdir/ueventd.smdk4x12.rc:$(TARGET_COPY_OUT_VENDOR)/etc/ueventd.rc\
     $(LOCAL_PATH)/rootdir/init.target.usb.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/hw/init.target.usb.rc
 
+# Android 14 HIDL Power HAL wrapper forwards DT2W to the Kona module.
+PRODUCT_PACKAGES += power.kona
+PRODUCT_VENDOR_PROPERTIES += ro.hardware.power=kona
+
+PRODUCT_COPY_FILES += \
+    $(LOCAL_PATH)/configs/kona-dt2w.rc:vendor/etc/init/kona-dt2w.rc
+
 # Audio
 PRODUCT_PACKAGES += \
     tiny_hw
