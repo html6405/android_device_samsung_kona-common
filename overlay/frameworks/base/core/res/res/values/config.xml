@@ -269,4 +269,7 @@
     -->
     <string translatable="false" name="config_radio_access_family">GPRS|EDGE|WCDMA</string>
     <bool name="config_supportDoubleTapWake">true</bool>
+    <!-- MAX77693 DeskDock connects the analog LINEOUT2 path. -->
+    <string name="config_legacyDockStatePath" translatable="false">/sys/devices/virtual/switch/dock/state</string>
+    <integer name="config_legacyDockDeskState">3</integer>
 </resources>
