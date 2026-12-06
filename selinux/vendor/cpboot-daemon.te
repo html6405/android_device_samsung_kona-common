@@ -1,8 +1,7 @@
-type cpboot-daemon, domain;
-type cpboot-daemon_exec, exec_type, file_type;
+# cpboot-daemon is declared by smdk4412-common policy.
+# cpboot-daemon_exec is declared by smdk4412-common policy.
 
-init_daemon_domain(cpboot-daemon);
-
+# Transition supplied by smdk4412-common.
 allow cpboot-daemon device:chr_file { read write };
 allow cpboot-daemon device:chr_file ioctl;
 
