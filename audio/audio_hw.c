@@ -106,6 +106,7 @@ struct m0_audio_device {
     int tty_mode;
     struct echo_reference_itfe *echo_reference;
     bool bluetooth_nrec;
+    bool bluetooth_wb;
     int wb_amr;
     bool screen_off;
 
@@ -355,13 +356,27 @@ void select_devices(struct m0_audio_device *adev)
     adev->active_in_device = adev->in_device;
 }
 
+static void end_call(struct m0_audio_device *adev);
+
 static int start_call(struct m0_audio_device *adev)
 {
     ALOGV("Opening modem PCMs");
     int bt_on;
 
     bt_on = adev->out_device & AUDIO_DEVICE_OUT_ALL_SCO;
-    pcm_config_vx.rate = adev->wb_amr ? VX_WB_SAMPLING_RATE : VX_NB_SAMPLING_RATE;
+    if (bt_on) {
+        struct mixer_ctl *ctl = mixer_get_ctl_by_name(adev->mixer, "AIF2 Mode");
+
+        /* The modem supplies the AIF2 clocks during the SCO call. */
+        if (!ctl || mixer_ctl_set_value(ctl, 0, 0) != 0) {
+            ALOGE("Cannot select AIF2 Slave mode for Bluetooth call");
+            return -EINVAL;
+        }
+        ALOGD("Opening Bluetooth call with AIF2 Slave mode");
+        pcm_config_vx.rate = adev->bluetooth_wb ? VX_WB_SAMPLING_RATE : VX_NB_SAMPLING_RATE;
+    } else {
+        pcm_config_vx.rate = adev->wb_amr ? VX_WB_SAMPLING_RATE : VX_NB_SAMPLING_RATE;
+    }
 
     /* Open modem PCM channels */
     if (adev->pcm_modem_dl == NULL) {
@@ -369,7 +384,7 @@ static int start_call(struct m0_audio_device *adev)
         adev->pcm_modem_dl = pcm_open(CARD_DEFAULT, PORT_MODEM, PCM_OUT, &pcm_config_vx);
         if (!pcm_is_ready(adev->pcm_modem_dl)) {
             ALOGE("cannot open PCM modem DL stream: %s", pcm_get_error(adev->pcm_modem_dl));
-            goto err_open_dl;
+            goto err_open;
         }
     }
 
@@ -378,7 +393,7 @@ static int start_call(struct m0_audio_device *adev)
         adev->pcm_modem_ul = pcm_open(CARD_DEFAULT, PORT_MODEM, PCM_IN, &pcm_config_vx);
         if (!pcm_is_ready(adev->pcm_modem_ul)) {
             ALOGE("cannot open PCM modem UL stream: %s", pcm_get_error(adev->pcm_modem_ul));
-            goto err_open_ul;
+            goto err_open;
         }
     }
 
@@ -395,7 +410,7 @@ static int start_call(struct m0_audio_device *adev)
             adev->pcm_bt_dl = pcm_open(CARD_DEFAULT, PORT_BT, PCM_OUT, &pcm_config_vx);
             if (!pcm_is_ready(adev->pcm_bt_dl)) {
                 ALOGE("cannot open PCM bluetooth DL stream: %s", pcm_get_error(adev->pcm_bt_dl));
-                goto err_open_dl;
+                goto err_open;
             }
         }
 
@@ -404,7 +419,7 @@ static int start_call(struct m0_audio_device *adev)
             adev->pcm_bt_ul = pcm_open(CARD_DEFAULT, PORT_BT, PCM_IN, &pcm_config_vx);
             if (!pcm_is_ready(adev->pcm_bt_ul)) {
                 ALOGE("cannot open PCM bluetooth UL stream: %s", pcm_get_error(adev->pcm_bt_ul));
-                goto err_open_ul;
+                goto err_open;
             }
         }
         ALOGD("Starting PCM bluetooth streams");
@@ -414,56 +429,47 @@ static int start_call(struct m0_audio_device *adev)
 
     return 0;
 
-err_open_ul:
-    pcm_close(adev->pcm_modem_ul);
-    adev->pcm_modem_ul = NULL;
-    pcm_close(adev->pcm_bt_ul);
-    adev->pcm_bt_ul = NULL;
-err_open_dl:
-    pcm_close(adev->pcm_modem_dl);
-    adev->pcm_modem_dl = NULL;
-    pcm_close(adev->pcm_bt_dl);
-    adev->pcm_bt_dl = NULL;
-
+err_open:
+    end_call(adev);
     return -ENOMEM;
 }
 
 static void end_call(struct m0_audio_device *adev)
 {
-    int bt_on;
-    bt_on = adev->out_device & AUDIO_DEVICE_OUT_ALL_SCO;
-
     if (adev->pcm_modem_dl != NULL) {
         ALOGD("Stopping modem DL PCM");
-        pcm_stop(adev->pcm_modem_dl);
+        if (pcm_is_ready(adev->pcm_modem_dl))
+            pcm_stop(adev->pcm_modem_dl);
         ALOGV("Closing modem DL PCM");
         pcm_close(adev->pcm_modem_dl);
+        adev->pcm_modem_dl = NULL;
     }
     if (adev->pcm_modem_ul != NULL) {
         ALOGD("Stopping modem UL PCM");
-        pcm_stop(adev->pcm_modem_ul);
+        if (pcm_is_ready(adev->pcm_modem_ul))
+            pcm_stop(adev->pcm_modem_ul);
         ALOGV("Closing modem UL PCM");
         pcm_close(adev->pcm_modem_ul);
+        adev->pcm_modem_ul = NULL;
     }
-    adev->pcm_modem_dl = NULL;
-    adev->pcm_modem_ul = NULL;
 
-    if (bt_on) {
-        if (adev->pcm_bt_dl != NULL) {
-            ALOGD("Stopping bluetooth DL PCM");
+    /* Audio policy may have selected a new route before ending the call. */
+    if (adev->pcm_bt_dl != NULL) {
+        ALOGD("Stopping bluetooth DL PCM");
+        if (pcm_is_ready(adev->pcm_bt_dl))
             pcm_stop(adev->pcm_bt_dl);
-            ALOGV("Closing bluetooth DL PCM");
-            pcm_close(adev->pcm_bt_dl);
-        }
-        if (adev->pcm_bt_ul != NULL) {
-            ALOGD("Stopping bluetooth UL PCM");
-            pcm_stop(adev->pcm_bt_ul);
-            ALOGV("Closing bluetooth UL PCM");
-            pcm_close(adev->pcm_bt_ul);
-        }
+        ALOGV("Closing bluetooth DL PCM");
+        pcm_close(adev->pcm_bt_dl);
+        adev->pcm_bt_dl = NULL;
     }
-    adev->pcm_bt_dl = NULL;
-    adev->pcm_bt_ul = NULL;
+    if (adev->pcm_bt_ul != NULL) {
+        ALOGD("Stopping bluetooth UL PCM");
+        if (pcm_is_ready(adev->pcm_bt_ul))
+            pcm_stop(adev->pcm_bt_ul);
+        ALOGV("Closing bluetooth UL PCM");
+        pcm_close(adev->pcm_bt_ul);
+        adev->pcm_bt_ul = NULL;
+    }
 }
 
 static void set_eq_filter(struct m0_audio_device *adev)
@@ -723,6 +729,10 @@ static void select_output_device(struct m0_audio_device *adev)
             ALOGD("%s: set voicecall route: bt_output", __func__);
             set_bigroute_by_array(adev->mixer, bt_output, 1);
         } else {
+            if (adev->pcm_bt_dl != NULL || adev->pcm_bt_ul != NULL) {
+                end_call(adev);
+                start_call(adev);
+            }
             ALOGD("%s: set voicecall route: bt_disable", __func__);
             set_bigroute_by_array(adev->mixer, bt_disable, 1);
         }
@@ -2602,6 +2612,21 @@ static int adev_set_parameters(struct audio_hw_device *dev, const char *kvpairs)
             adev->bluetooth_nrec = true;
         else
             adev->bluetooth_nrec = false;
+    }
+
+    ret = str_parms_get_str(parms, AUDIO_PARAMETER_KEY_BT_SCO_WB, value, sizeof(value));
+    if (ret >= 0) {
+        bool enabled = strcmp(value, AUDIO_PARAMETER_VALUE_ON) == 0;
+        pthread_mutex_lock(&adev->lock);
+        if (adev->bluetooth_wb != enabled) {
+            adev->bluetooth_wb = enabled;
+            if (adev->mode == AUDIO_MODE_IN_CALL
+                    && (adev->out_device & AUDIO_DEVICE_OUT_ALL_SCO)) {
+                end_call(adev);
+                start_call(adev);
+            }
+        }
+        pthread_mutex_unlock(&adev->lock);
     }
 
     ret = str_parms_get_str(parms, "screen_off", value, sizeof(value));
