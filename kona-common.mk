@@ -44,9 +44,7 @@ PRODUCT_COPY_FILES += \
 PRODUCT_PACKAGES += \
     tiny_hw
 
-# Media
-PRODUCT_COPY_FILES += \
-	$(LOCAL_PATH)/configs/media_codecs_tablet.xml:vendor/etc/media_codecs.xml
+# Media codec declarations are selected once by smdk4412-common.
 
 # Sensors
 PRODUCT_PACKAGES += \
