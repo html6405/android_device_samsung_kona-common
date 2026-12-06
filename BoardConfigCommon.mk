@@ -15,6 +15,9 @@
 #
 include device/samsung/smdk4412-common/BoardCommonConfig.mk
 
+# Kona uses complete system and vendor block images.
+TARGET_RELEASETOOLS_EXTENSIONS := device/samsung/kona-common/releasetools
+
 TARGET_SPECIFIC_HEADER_PATH := device/samsung/kona-common/include
 
 # Wifi
