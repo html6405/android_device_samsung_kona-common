@@ -1,0 +1,2 @@
+# Kona-only helper read; domain and system executable are defined by shared policy.
+allow tinyplay gpsd_exec:file r_file_perms;
