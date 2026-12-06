@@ -37,3 +37,10 @@ allow gpsd hwservicemanager_prop:file { getattr open read };
 
 # Legacy GPS uses the Android suspend service for wake locks.
 wakelock_use(gpsd)
+
+# Legacy GNSS uses the resolver for assisted positioning.
+net_domain(gpsd)
+allow gpsd system_file:file { getattr open read };
+
+# The legacy assisted-GNSS RIL wrapper reads modem state.
+get_prop(gpsd, radio_prop)
