@@ -2,3 +2,7 @@ allow hal_lineage_touch_default sysfs:file { getattr open read write };
 allow hal_lineage_touch_default sysfs_devices_system_cpu:dir search;
 allow hal_lineage_touch_default sysfs_devices_system_cpu:file { read open getattr };
 allow hal_lineage_touch_default gpsd_exec:file getattr;
+
+# KeyDisabler uses /sys/class/sec/sec_touchkey/keypad_enable.
+allow hal_lineage_touch_default sysfs_sec_touchkey:dir search;
+allow hal_lineage_touch_default sysfs_sec_touchkey:file rw_file_perms;
