@@ -1,7 +1,6 @@
-type macloader, domain;
-type macloader_exec, exec_type, file_type;
-init_daemon_domain(macloader)
-
+# macloader is declared by smdk4412-common policy.
+# macloader_exec is declared by smdk4412-common policy.
+# Transition supplied by smdk4412-common.
 type_transition macloader system_data_file:file wifi_data_file ".cid.info";
 
 r_dir_file(macloader, efs_device_file)
@@ -18,3 +17,5 @@ allow macloader sysfs_devices_system_cpu:file { read getattr open };
 allow macloader wifi_efs_file:dir search;
 allow macloader gpsd_exec:file getattr;
 allow macloader system_data_root_file:dir { remove_name write };
+# macloader replaces the CID metadata at startup.
+allow macloader wifi_vendor_info_file:file unlink;
