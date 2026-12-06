@@ -112,6 +112,10 @@ PRODUCT_CHARACTERISTICS := tablet
 
 $(call inherit-product, frameworks/native/build/tablet-10in-xhdpi-2048-dalvik-heap.mk)
 
+# Map the S7301 wake key while retaining the touchscreen's virtual keys.
+PRODUCT_COPY_FILES += \
+    $(LOCAL_PATH)/configs/sec_touchscreen.kl:$(TARGET_COPY_OUT_VENDOR)/usr/keylayout/sec_touchscreen.kl
+
 $(call inherit-product, vendor/samsung/kona-common/kona-vendor.mk)
 
 # Vendor properties
