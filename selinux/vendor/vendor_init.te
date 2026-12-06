@@ -32,7 +32,7 @@ allow vendor_init vendor_configs_file:dir setattr;
 allow vendor_init geomagneticd_config_file:file { rw_file_perms relabelto };
 allow vendor_init tombstone_data_file:dir create_dir_perms;
 allow vendor_init gpsd_exec:file r_file_perms;
-allow vendor_init display_vendor_data_file:lnk_file read;
+allow vendor_init sysfs_display:lnk_file read;
 
 allow vendor_init system_data_file:fifo_file { getattr relabelfrom };
 allow vendor_init system_data_file:lnk_file create;
