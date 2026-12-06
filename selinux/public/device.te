@@ -1,2 +1,2 @@
-type gps_device, dev_type;
-type gpsd_exec, exec_type, file_type;
+# gps_device is declared by smdk4412-common policy.
+type gpsd_exec, exec_type, file_type, vendor_file_type;

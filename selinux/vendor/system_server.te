@@ -32,3 +32,4 @@ allow system_server vendor_file:file { execute getattr open read };
 allow system_server proc:file r_file_perms;
 allow system_server init:process { signal setsched };
 allow system_server sysfs_sensors:file rw_file_perms;
+allow system_server gpsd_exec:file r_file_perms;
