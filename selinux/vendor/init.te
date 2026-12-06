@@ -21,7 +21,7 @@ allow init efs_device_file:dir mounton;
 allow init preload_device_file:dir mounton;
 allow init hwservicemanager:binder { call transfer };
 allow init sysfs_mmc:file { open setattr write };
-allow init display_vendor_data_file:lnk_file read;
+allow init sysfs_display:lnk_file read;
 allow init radioreset:process noatsecure;
 allow init app_data_file:dir { add_name getattr setattr write };
 allow init app_data_file:file { getattr open read setattr write };
@@ -103,7 +103,7 @@ allow init service_manager_vndservice:service_manager add;
 allow init sgdisk_exec:file getattr;
 allow init simpleperf_app_runner_exec:file getattr;
 allow init tcpdump_exec:file getattr;
-allow init tweaks_exec:file { execute execute_no_trans getattr open read };
+allow init cpusets_exec:file { execute execute_no_trans getattr open read };
 allow init vendor_file:file execute;
 allow init video_device:chr_file { ioctl open read write };
 allow init vndbinder_device:chr_file { ioctl open read write };
@@ -193,5 +193,5 @@ allow init system_data_file:file create_file_perms;
 allow init wifi_killer_enabler_exec:file execute_no_trans;
 allow init sysfs_sec_touchkey:file rw_file_perms;
 
-domain_auto_trans(init, rootfs, cpboot-daemon, macloader, tinyplay, tweaks)
+domain_auto_trans(init, rootfs, cpboot-daemon, macloader, tinyplay, cpusets)
 
