@@ -34,3 +34,6 @@ allow gpsd system_server:fd use;
 allow gpsd gps_data_file:dir search;
 allow gpsd hwservicemanager:binder call;
 allow gpsd hwservicemanager_prop:file { getattr open read };
+
+# Legacy GPS uses the Android suspend service for wake locks.
+wakelock_use(gpsd)
