@@ -20,6 +20,20 @@ COMMON_PATH := device/samsung/smdk4412-common
 # Overlay
 DEVICE_PACKAGE_OVERLAYS += $(LOCAL_PATH)/overlay
 
+# GT-N5120 uses its verified p8 layout and device-specific vendor image.
+ifneq ($(filter lineage_n5100 lineage_n5110 lineage_n5120,$(TARGET_PRODUCT)),)
+PRODUCT_COPY_FILES += \
+    device/samsung/smdk4412-common/configs/param-logo.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/param.rc \
+    device/samsung/smdk4412-common/configs/param-logo.sh:$(TARGET_COPY_OUT_VENDOR)/bin/param.sh \
+    device/samsung/kona-common/configs/param-logo-profile.sh:$(TARGET_COPY_OUT_VENDOR)/etc/param-logo-profile.sh
+endif
+
+# GT-N5120 gets its independent PARAM payload from n5120-vendor-blobs.mk.
+ifneq ($(filter lineage_n5100 lineage_n5110,$(TARGET_PRODUCT)),)
+PRODUCT_COPY_FILES += \
+    vendor/samsung/kona-common/proprietary/system/vendor/param.lfs:$(TARGET_COPY_OUT_VENDOR)/param.lfs
+endif
+
 # Screen density
 PRODUCT_AAPT_CONFIG := hdpi
 PRODUCT_AAPT_PREF_CONFIG := xhdpi

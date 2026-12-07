@@ -70,3 +70,6 @@ endif
 
 TARGET_LD_SHIM_LIBS += \
     /vendor/bin/gpsd|libsamsung_symbols.so
+
+# Shared guarded PARAM logo service policy.
+BOARD_VENDOR_SEPOLICY_DIRS += device/samsung/smdk4412-common/selinux/param/vendor
