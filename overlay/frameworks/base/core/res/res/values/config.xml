@@ -270,4 +270,6 @@
     <string translatable="false" name="config_radio_access_family">GPRS|EDGE|WCDMA</string>
     <!-- Exposed by the Kona Synaptics S7301 touchscreen driver. -->
     <bool name="config_supportDoubleTapWake">true</bool>
+    <!-- MAX77693 DeskDock exposes the platform LE Desk state. -->
+    <string name="config_legacyDockStatePath" translatable="false">/sys/devices/virtual/switch/dock/state</string>
 </resources>
