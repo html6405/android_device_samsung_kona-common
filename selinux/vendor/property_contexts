@@ -46,3 +46,4 @@ ro.product.device                                                u:object_r:vend
 init.svc.console                                                 u:object_r:vendor_default_prop:s0
 sys.power.cpufreq_max_limit                                      u:object_r:vendor_default_prop:s0
 vendor.wifikiller                                                u:object_r:vendor_default_prop:s0
+ro.vendor.camera.flash.available u:object_r:vendor_exynos4_camera_prop:s0 exact bool

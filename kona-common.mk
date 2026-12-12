@@ -24,7 +24,10 @@ DEVICE_PACKAGE_OVERLAYS += $(LOCAL_PATH)/overlay
 PRODUCT_AAPT_CONFIG := hdpi
 PRODUCT_AAPT_PREF_CONFIG := xhdpi
 
-TARGET_HAS_CAM_FLASH := false
+# Kona has no camera flash. Keep the camera and autofocus features.
+PRODUCT_VENDOR_PROPERTIES += ro.vendor.camera.flash.available=false
+PRODUCT_COPY_FILES += \
+    $(LOCAL_PATH)/configs/android.hardware.camera.no_flash.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.camera.no_flash.xml
 
 # Init files
 PRODUCT_COPY_FILES += \
