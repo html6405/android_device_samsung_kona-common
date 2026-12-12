@@ -46,6 +46,9 @@ endif
 PRODUCT_PACKAGES += \
     tiny_hw
 
+# Use the legacy Exynos ION allocator through the shared codec stack.
+PRODUCT_VENDOR_PROPERTIES += ro.vendor.ion.legacy_heap_mask=1
+
 # Media
 PRODUCT_COPY_FILES += \
 	$(LOCAL_PATH)/configs/media_codecs_tablet.xml:vendor/etc/media_codecs.xml
