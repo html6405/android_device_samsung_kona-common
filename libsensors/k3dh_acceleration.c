@@ -252,6 +252,10 @@ int k3dh_acceleration_get_data(struct smdk4x12_sensors_handlers *handlers,
 	data->acceleration.y = event->acceleration.y;
 	data->acceleration.z = event->acceleration.z;
 
+	/* Convert the sensor's mounting axes to the Kona display axes. */
+	event->acceleration.x = -data->acceleration.y;
+	event->acceleration.y = data->acceleration.x;
+
 	return 0;
 }
 

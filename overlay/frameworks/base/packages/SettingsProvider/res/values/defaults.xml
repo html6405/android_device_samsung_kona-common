@@ -23,4 +23,6 @@
 
     <integer name="def_dock_sounds_enabled">1</integer>
 
+    <integer name="def_user_rotation">3</integer>
+
 </resources>

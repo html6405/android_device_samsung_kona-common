@@ -46,6 +46,10 @@ PRODUCT_PACKAGES += \
 PRODUCT_COPY_FILES += \
 	$(LOCAL_PATH)/configs/media_codecs_tablet.xml:vendor/etc/media_codecs.xml
 
+# Supply the Kona panel orientation directly to SurfaceFlinger.
+PRODUCT_SYSTEM_PROPERTIES += ro.surface_flinger.primary_display_orientation=ORIENTATION_270
+PRODUCT_SYSTEM_PROPERTIES += ro.bootanim.set_orientation_logical_0=ORIENTATION_270
+
 # Sensors
 PRODUCT_PACKAGES += \
     sensors.smdk4x12 \
