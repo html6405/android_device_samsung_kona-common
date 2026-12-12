@@ -1,2 +1,2 @@
-type hal_display_color_hwservice, hwservice_manager_type;
-type shal_lineage_livedisplay_hwservice, hwservice_manager_type;
+# hal_display_color_hwservice is declared by smdk4412-common policy.
+# shal_lineage_livedisplay_hwservice is declared by smdk4412-common policy.
