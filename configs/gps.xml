@@ -32,6 +32,7 @@
 
        IgnoreJniTime="true"
        AssertEnabled="false"
+       SensorsEnable="false"
    />
 
   <gll
