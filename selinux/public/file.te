@@ -1,2 +1,2 @@
-type sysfs_display, fs_type, sysfs_type;
-type sysfs_mmc, fs_type, sysfs_type;
+# sysfs_display is declared by smdk4412-common policy.
+# sysfs_mmc is declared by smdk4412-common policy.
