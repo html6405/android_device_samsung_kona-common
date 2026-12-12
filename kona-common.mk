@@ -33,6 +33,11 @@ PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/rootdir/ueventd.smdk4x12.rc:$(TARGET_COPY_OUT_VENDOR)/etc/ueventd.rc\
     $(LOCAL_PATH)/rootdir/init.target.usb.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/hw/init.target.usb.rc
 
+# The N5100 and N5110 legacy GPS daemons use the vendor libgui variant.
+ifneq ($(filter lineage_n5100 lineage_n5110,$(TARGET_PRODUCT)),)
+PRODUCT_PACKAGES += kona_gpsd_compat libgui.vendor
+endif
+
 # Audio
 PRODUCT_PACKAGES += \
     tiny_hw
