@@ -1,5 +1,5 @@
 # sec_keyboard
-type wifi_killer_enabler, domain;
-type wifi_killer_enabler_exec, exec_type, file_type;
+# wifi_killer_enabler is declared by smdk4412-common policy.
+# wifi_killer_enabler_exec is declared by smdk4412-common policy.
 
-init_daemon_domain(wifi_killer_enabler)
+# Transition supplied by smdk4412-common.

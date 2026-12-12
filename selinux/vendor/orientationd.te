@@ -1,7 +1,6 @@
 type orientationd, domain;
-type orientationd_exec, exec_type, file_type;
+type orientationd_exec, exec_type, file_type, vendor_file_type;
 init_daemon_domain(orientationd)
-domain_trans(init, rootfs, orientationd)
 
 allow orientationd input_device:chr_file { write read ioctl open };
 allow orientationd input_device:dir { search read open };
