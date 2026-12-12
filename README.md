@@ -1,0 +1,25 @@
+# Samsung Exynos4 Kona shared device configuration
+
+Shared LineageOS 23.2 configuration for the Samsung Galaxy Note 8.0 family.
+
+## Device releases
+
+| Model | Variant | Downloads |
+| --- | --- | --- |
+| GT-N5100 | 3G | [Device releases](https://github.com/html6405/android_device_samsung_n5100/releases) |
+| GT-N5110 | Wi-Fi | [Device releases](https://github.com/html6405/android_device_samsung_n5110/releases) |
+| GT-N5120 | LTE | [Device releases](https://github.com/html6405/android_device_samsung_n5120/releases) |
+
+## Installation
+
+Choose the ZIP for your exact model and follow its release notes. The LineageOS 23.2 ROM requires at least 2 GiB of physical SYSTEM capacity. Confirm the layout and back up your data before installing. If resizing is needed, check the [Exynos4 repartitioning project](https://github.com/html6405/exynos4-repartition#device-support) for a supported model and layout.
+
+## Optional microG
+
+The ROM is Vanilla. Follow the [Exynos4 microG installer releases](https://github.com/html6405/exynos4-microg-installer/releases) for two optional add-ons: microG with Companion and microG with the original Google Play Store. Only use a ZIP whose release notes explicitly list your model and recovery. Install one variant per ROM installation.
+
+The [GT-N5100 microG preview](https://github.com/html6405/exynos4-microg-installer/releases/tag/v0.1.0-n5100-preview) bundles both download options in one release. See its notes for current hardware coverage.
+
+For a clean install with legacy TWRP, boot Vanilla fully once and then return to recovery for the add-on. Check the installer notes for its requirements.
+
+Contributions for this release series target the `lineage-23.2` branch.
