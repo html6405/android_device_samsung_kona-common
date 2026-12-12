@@ -28,5 +28,6 @@
 
     <!-- Doze: should the pickup sensor be used as a pulse signal? -->
     <bool name="doze_pulse_on_pick_up">false</bool>
+    <bool name="config_volumeKeysUseKeyboardHaptics">true</bool>
 </resources>
 
