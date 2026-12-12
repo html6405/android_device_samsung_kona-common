@@ -31,6 +31,8 @@ PRODUCT_COPY_FILES += \
 	$(LOCAL_PATH)/rootdir/fstab.n51xx:$(TARGET_COPY_OUT_VENDOR)/etc/fstab.smdk4x12 \
 	$(LOCAL_PATH)/rootdir/fstab.n51xx:$(TARGET_COPY_OUT_RAMDISK)/fstab.smdk4x12 \
     $(LOCAL_PATH)/rootdir/ueventd.smdk4x12.rc:$(TARGET_COPY_OUT_VENDOR)/etc/ueventd.rc\
+    $(LOCAL_PATH)/rootdir/init.kona-dt2w.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/init.kona-dt2w.rc \
+    $(LOCAL_PATH)/configs/sec_touchscreen.kl:$(TARGET_COPY_OUT_VENDOR)/usr/keylayout/sec_touchscreen.kl \
     $(LOCAL_PATH)/configs/sec_touchscreen.idc:$(TARGET_COPY_OUT_VENDOR)/usr/idc/sec_touchscreen.idc \
     $(LOCAL_PATH)/configs/sec_e-pen.idc:$(TARGET_COPY_OUT_VENDOR)/usr/idc/sec_e-pen.idc \
     $(LOCAL_PATH)/rootdir/init.target.usb.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/hw/init.target.usb.rc

@@ -268,4 +268,6 @@
          format is UMTS|LTE|...
     -->
     <string translatable="false" name="config_radio_access_family">GPRS|EDGE|WCDMA</string>
+    <!-- Exposed by the Kona Synaptics S7301 touchscreen driver. -->
+    <bool name="config_supportDoubleTapWake">true</bool>
 </resources>
