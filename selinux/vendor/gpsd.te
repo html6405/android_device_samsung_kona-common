@@ -29,9 +29,10 @@ allow gpsd node:tcp_socket node_bind;
 allow gpsd self:tcp_socket { bind read write };
 allow gpsd gps_device:chr_file getattr;
 allow gpsd gps_data_file:fifo_file { open read write };
-allow gpsd gps_data_file:file { lock open read write getattr };
+allow gpsd gps_data_file:file { create lock open read write getattr };
 allow gpsd system_server:fd use;
-allow gpsd gps_data_file:dir search;
+# Legacy gpsd creates its instance lock when starting on fresh userdata.
+allow gpsd gps_data_file:dir { search write add_name };
 allow gpsd hwservicemanager:binder call;
 allow gpsd hwservicemanager_prop:file { getattr open read };
 
