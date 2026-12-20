@@ -22,6 +22,10 @@ For new LineageOS 23.2 builds, Aurora Store is installed separately. Download [A
 
 The ROM is Vanilla. Follow the [Exynos4 microG installer releases](https://github.com/html6405/exynos4-microg-installer/releases) for two optional add-ons: microG with Companion and microG with the original Google Play Store. Only use a ZIP whose release notes explicitly list your model and recovery. Install one variant per ROM installation.
 
+The [unified microG preview with the original Google Play Store](https://github.com/html6405/exynos4-microg-installer/releases/tag/v0.1.0-phonesky-unified-preview2) includes the GT-N5120 on LineageOS 23.2. Google sign-in and Play Store app installation were verified. Check the release notes for the tested recovery and SYSTEM layout. OTA preservation on the GT-N5120 is still under test.
+
+The [unified Services and Companion preview](https://github.com/html6405/exynos4-microg-installer/releases/tag/v0.1.0-companion-unified-preview) provides a recovery ZIP for Services and a separate Companion APK. Check the profile matrix and device test coverage before installing.
+
 The [GT-N5100 microG preview](https://github.com/html6405/exynos4-microg-installer/releases/tag/v0.1.0-n5100-preview) bundles both download options in one release. See its notes for current hardware coverage.
 
 For a clean install with legacy TWRP, boot Vanilla fully once and then return to recovery for the add-on. Check the installer notes for its requirements.
