@@ -49,9 +49,14 @@ endif
 PRODUCT_PACKAGES += \
     tiny_hw
 
-# These product files take precedence over the shared Exynos4 defaults.
+# The N5120 uses the shared removable analog dock policy.
+ifneq ($(TARGET_PRODUCT),lineage_n5120)
 PRODUCT_COPY_FILES += \
-    $(LOCAL_PATH)/configs/audio_policy_configuration.xml:$(TARGET_COPY_OUT_VENDOR)/etc/audio_policy_configuration.xml \
+    $(LOCAL_PATH)/configs/audio_policy_configuration.xml:$(TARGET_COPY_OUT_VENDOR)/etc/audio_policy_configuration.xml
+endif
+
+# This product file takes precedence over the shared Exynos4 default.
+PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/configs/media_codecs_tablet.xml:$(TARGET_COPY_OUT_VENDOR)/etc/media_codecs.xml
 
 # Use the legacy Exynos ION allocator through the shared codec stack.
