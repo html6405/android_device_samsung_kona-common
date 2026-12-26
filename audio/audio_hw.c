@@ -625,6 +625,7 @@ static void select_output_device(struct m0_audio_device *adev)
     int speaker_on;
     int earpiece_on;
     int bt_on;
+    const bool dock_on = adev->out_device & AUDIO_DEVICE_OUT_ANLG_DOCK_HEADSET;
     bool tty_volume = false;
     unsigned int channel;
 
@@ -696,7 +697,7 @@ static void select_output_device(struct m0_audio_device *adev)
             }
         }
 
-        if (headset_on || headphone_on || speaker_on || earpiece_on) {
+        if (headset_on || headphone_on || speaker_on || earpiece_on || dock_on) {
             ALOGD("%s: set voicecall route: voicecall_default", __func__);
             set_bigroute_by_array(adev->mixer, voicecall_default, 1);
         } else {
@@ -704,7 +705,7 @@ static void select_output_device(struct m0_audio_device *adev)
             set_bigroute_by_array(adev->mixer, voicecall_default_disable, 1);
         }
 
-        if (speaker_on || earpiece_on || headphone_on) {
+        if (speaker_on || earpiece_on || headphone_on || dock_on) {
             ALOGD("%s: set voicecall route: default_input", __func__);
             set_bigroute_by_array(adev->mixer, default_input, 1);
         } else {
