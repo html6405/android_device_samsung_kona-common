@@ -4,7 +4,7 @@ Shared Kona configuration for unofficial **LineageOS 21 / Android 14**. Each mod
 
 | Model | Downloads | LOS21 validation |
 | --- | --- | --- |
-| GT-N5100 | [N5100 LOS21 prerelease](https://github.com/html6405/android_device_samsung_n5100/releases/tag/21.0-20261206-n5100) | DT2W, GPS, calls, SMS, Bluetooth call audio and Joyn tested during bring-up. Memory pressure and intermittent Prime Video playback issues remain open. |
+| GT-N5100 | [LOS21 release](https://github.com/html6405/android_device_samsung_n5100/releases/tag/21.0-20261225-n5100) | December 25: SIM cold boot, EDGE data, two-way SMS, Bluetooth and dock calls, sleep and Wi-Fi recovery passed. See the [device changelog](https://github.com/html6405/android_device_samsung_n5100/blob/21.0-20261225-n5100/CHANGELOG.md) for limitations. |
 | GT-N5110 | [N5110 LOS21 prerelease](https://github.com/html6405/android_device_samsung_n5110/releases/tag/21.0-20261206-n5110) | DT2W, GPS, camera, Bluetooth media, DeskDock audio and return to speakers tested. The automatic boot logo update was visually confirmed. |
 | GT-N5120 | [N5120 LOS21 prerelease](https://github.com/html6405/android_device_samsung_n5120/releases/tag/21.0-20261207-n5120) | Enforcing, cold/warm SIM startup, LTE data, SMS, calls and indoor GNSS 3D fix tested. Automatic Ex4 logo and restore verified. Bluetooth HCI timeouts remain on the test tablet. |
 
