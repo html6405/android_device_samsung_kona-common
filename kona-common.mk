@@ -99,16 +99,20 @@ PRODUCT_COPY_FILES += \
 PRODUCT_PACKAGES += \
 	fsck.f2fs
 
-# RIL
+# Keep the Wi-Fi-only GT-N5110 out of cellular feature discovery.
+ifneq ($(filter lineage_n5100 lineage_n5120,$(TARGET_PRODUCT)),)
+PRODUCT_COPY_FILES += \
+    frameworks/native/data/etc/android.hardware.telephony.gsm.xml:vendor/etc/permissions/android.hardware.telephony.gsm.xml
+
 PRODUCT_PROPERTY_OVERRIDES += \
     ro.telephony.ril_class=SamsungExynos4RIL \
     ro.telephony.call_ring.multiple=false \
     ro.telephony.call_ring.delay=3000
+endif
 
 # These are the hardware-specific features
 PRODUCT_COPY_FILES += \
 	frameworks/native/data/etc/handheld_core_hardware.xml:vendor/etc/permissions/handheld_core_hardware.xml \
-    frameworks/native/data/etc/android.hardware.telephony.gsm.xml:vendor/etc/permissions/android.hardware.telephony.gsm.xml \
     frameworks/native/data/etc/tablet_core_hardware.xml:vendor/etc/permissions/tablet_core_hardware.xml
 
 # Reduce dalvik heap size
