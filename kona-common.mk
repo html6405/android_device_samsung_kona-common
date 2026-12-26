@@ -49,8 +49,8 @@ endif
 PRODUCT_PACKAGES += \
     tiny_hw
 
-# The N5120 uses the shared removable analog dock policy.
-ifneq ($(TARGET_PRODUCT),lineage_n5120)
+# Telephony-capable Kona variants use the shared removable analog dock policy.
+ifeq ($(filter lineage_n5100 lineage_n5120,$(TARGET_PRODUCT)),)
 PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/configs/audio_policy_configuration.xml:$(TARGET_COPY_OUT_VENDOR)/etc/audio_policy_configuration.xml
 endif
