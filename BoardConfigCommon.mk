@@ -14,6 +14,7 @@
 # limitations under the License.
 #
 include device/samsung/smdk4412-common/BoardCommonConfig.mk
+BOARD_KERNEL_CMDLINE := $(filter-out console=%,$(BOARD_KERNEL_CMDLINE)) console=null
 
 # Kona uses complete system and vendor block images.
 TARGET_RELEASETOOLS_EXTENSIONS := device/samsung/kona-common/releasetools
